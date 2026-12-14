@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070b18">
+  <title>NEON AIR HOCKEY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="scene"></div>
+    <div class="vignette"></div>
+
+    <section id="menu" class="screen">
+      <div class="brand">
+        <div class="brand-mark">N<span>✦</span></div>
+        <p class="eyebrow">NEXT GENERATION ARCADE</p>
+        <h1>NEON <b>AIR HOCKEY</b></h1>
+        <p class="subtitle">سرعت، دقت، رقابت؛ در میدان نور</p>
+      </div>
+      <div class="menu-panel">
+        <div class="field-row">
+          <label>حالت بازی</label>
+          <select id="mode">
+            <option value="ai">تک‌نفره در برابر هوش مصنوعی</option>
+            <option value="local">دو نفره روی یک دستگاه</option>
+            <option value="practice">تمرینی</option>
+          </select>
+        </div>
+        <div class="field-row" id="difficulty-row">
+          <label>درجه سختی</label>
+          <select id="difficulty">
+            <option value="easy">آسان</option>
+            <option value="normal" selected>متوسط</option>
+            <option value="hard">حرفه‌ای</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label>مسابقه تا</label>
+          <select id="target">
+            <option value="3">۳ گل</option><option value="5" selected>۵ گل</option><option value="7">۷ گل</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label>پوسته میز</label>
+          <select id="skin">
+            <option value="blue">آبی نئونی</option><option value="purple">بنفش سایبر</option><option value="green">سبز لیزری</option>
+          </select>
+        </div>
+        <button id="play" class="primary">شروع مسابقه <span>↗</span></button>
+        <div class="menu-actions">
+          <button id="records">رکوردها</button><button id="help">راهنما</button>
+          <button id="about">درباره بازی</button><button id="sound-toggle">صدا: روشن</button>
+        </div>
+      </div>
+      <div class="footer-note">3D WEBGL EXPERIENCE <i>•</i> BUILT FOR THE FUTURE</div>
+    </section>
+
+    <section id="game-ui" class="hidden">
+      <header class="hud">
+        <div class="player-card"><small id="p1-label">PLAYER 01</small><strong id="score1">0</strong></div>
+        <div class="match-info"><span id="status">آماده شروع</span><b id="timer">00:00</b><small id="target-label">FIRST TO 5</small></div>
+        <div class="player-card right"><small id="p2-label">PLAYER 02</small><strong id="score2">0</strong></div>
+      </header>
+      <div class="game-buttons">
+        <button id="pause">Ⅱ توقف</button><button id="restart">↻ شروع مجدد</button><button id="back">⌂ منو</button>
+      </div>
+      <div id="toast" class="toast"></div>
+      <div id="pause-panel" class="overlay hidden">
+        <div class="dialog"><p class="eyebrow">MATCH PAUSED</p><h2>بازی متوقف شد</h2>
+          <button id="resume" class="primary">ادامه بازی</button><button id="pause-restart">شروع مجدد</button><button id="pause-menu">بازگشت به منو</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="overlay hidden">
+      <div class="dialog"><button class="close" id="modal-close">×</button><p class="eyebrow">NEON AIR HOCKEY</p><h2 id="modal-title"></h2><div id="modal-content"></div></div>
+    </div>
+    <div class="touch-hint" id="touch-hint">برای حرکت دسته، انگشتت را روی نیمه خودت بکش</div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
