@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>WOODEN RUSH</title>
+<title>WOODEN RUSH 2.0</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -12,88 +12,75 @@ body{
  font-family:Tahoma,Arial,sans-serif;
  overflow:hidden;touch-action:manipulation;
 }
-#game{
- width:100%;height:100dvh;display:block;
-}
+canvas{display:block;width:100%;height:100dvh}
 .hud{
- position:absolute;top:15px;left:15px;right:15px;
+ position:absolute;top:15px;left:12px;right:12px;
  display:flex;justify-content:space-between;
- direction:ltr;pointer-events:none;gap:8px;
+ direction:ltr;gap:6px;pointer-events:none;
 }
 .box{
- background:#171820dd;border:1px solid #ffffff22;
- padding:9px 13px;border-radius:12px;
- text-align:center;min-width:75px;
- box-shadow:0 4px 20px #0005;
+ background:#171923eF;border:1px solid #ffffff24;
+ border-radius:12px;padding:8px 10px;
+ min-width:65px;text-align:center;
 }
-.box small{display:block;color:#a8a9b5;font-size:10px;margin-bottom:5px}
-.box b{font-size:19px;color:#ffca76}
+.box small{display:block;font-size:9px;color:#a6aabb;margin-bottom:5px}
+.box b{font-size:18px;color:#ffc47b}
 #progress{
- position:absolute;top:76px;left:15px;right:15px;
- height:5px;background:#ffffff20;border-radius:10px;
- overflow:hidden;
+ position:absolute;top:67px;left:15px;right:15px;
+ height:5px;background:#ffffff20;border-radius:9px;overflow:hidden;
 }
-#bar{height:100%;width:0%;background:#ffb64d;transition:width .2s}
-#topButtons{
- position:absolute;top:100px;left:15px;
- display:flex;gap:8px;direction:ltr;
+#bar{height:100%;width:0;background:#ffb34e;transition:width .15s}
+#buttons{
+ position:absolute;top:84px;left:15px;display:flex;gap:8px;direction:ltr
 }
-.smallbtn{
- background:#222431;color:white;border:1px solid #ffffff22;
- border-radius:10px;padding:9px 13px;font-size:16px;
+.small{
+ background:#202331;color:white;border:1px solid #ffffff25;
+ border-radius:10px;padding:9px 13px;font-size:16px
 }
 #throw{
- position:absolute;bottom:25px;left:50%;
- transform:translateX(-50%);
- width:min(80%,320px);height:62px;
- border:0;border-radius:17px;
- color:#241506;font-size:20px;font-weight:bold;
- background:linear-gradient(120deg,#ffdf9a,#ff9f35);
- box-shadow:0 5px 25px #ff9f3544;
+ position:absolute;bottom:23px;left:50%;transform:translateX(-50%);
+ width:min(84%,330px);height:62px;border:0;border-radius:17px;
+ color:#281607;font-size:19px;font-weight:bold;
+ background:linear-gradient(110deg,#ffe1a0,#ff982e);
+ box-shadow:0 0 25px #ff9e3544;
 }
-#throw:active{transform:translateX(-50%) scale(.96)}
-#message{
- position:absolute;top:27%;left:0;right:0;
- text-align:center;font-size:23px;font-weight:bold;
- color:#ffcb83;text-shadow:0 0 15px #ff9b35;
- pointer-events:none;opacity:0;transition:opacity .2s;
+#throw:active{transform:translateX(-50%) scale(.95)}
+#toast{
+ position:absolute;top:26%;left:0;right:0;text-align:center;
+ font-size:26px;font-weight:bold;color:#ffca80;
+ text-shadow:0 0 20px #ff8e27;
+ opacity:0;pointer-events:none;transition:opacity .2s
+}
+#hint{
+ position:absolute;bottom:98px;left:0;right:0;
+ text-align:center;color:#ffffff55;font-size:11px;
+ pointer-events:none
 }
 #overlay{
- position:absolute;inset:0;
+ position:absolute;inset:0;z-index:5;
  display:flex;align-items:center;justify-content:center;
- background:#080910ed;z-index:5;padding:20px;
+ padding:20px;background:#080910ed
 }
 .panel{
  width:100%;max-width:350px;text-align:center;
- padding:30px 22px;border:1px solid #ffffff1a;
- border-radius:25px;
- background:linear-gradient(145deg,#22212a,#11121a);
- box-shadow:0 15px 70px #000a;
+ padding:28px 22px;border-radius:23px;
+ background:linear-gradient(145deg,#24232b,#11121a);
+ border:1px solid #ffffff1b;
+ box-shadow:0 15px 70px #000b
 }
 .logo{
- font-size:37px;font-weight:1000;
- color:#ffbb69;letter-spacing:2px;
- text-shadow:0 0 25px #ff922b88;
+ font-size:35px;font-weight:1000;color:#ffbd70;
+ letter-spacing:2px;text-shadow:0 0 24px #ff942b88
 }
-.subtitle{font-size:11px;color:#a6a4b0;letter-spacing:5px;margin:9px 0 24px}
-.desc{color:#c4c0c5;font-size:13px;line-height:2.3;margin:15px 0 24px}
-.mainbtn{
- width:100%;padding:15px;border:0;border-radius:13px;
- background:linear-gradient(110deg,#ffdf9b,#ff9b36);
- font-size:17px;font-weight:bold;color:#281708;
+.sub{font-size:10px;color:#999aa9;letter-spacing:5px;margin:9px 0 20px}
+.desc{font-size:13px;color:#c5c3cc;line-height:2.3;margin:17px 0 23px}
+.main,.alt{
+ width:100%;padding:14px;border:0;border-radius:13px;
+ font-size:16px;font-weight:bold
 }
-.altbtn{
- width:100%;padding:12px;margin-top:10px;
- background:#292a37;color:white;
- border:1px solid #ffffff22;border-radius:12px;
-}
+.main{background:linear-gradient(110deg,#ffe1a0,#ff982e);color:#281607}
+.alt{margin-top:10px;background:#292b38;color:white;border:1px solid #ffffff20}
 .hidden{display:none!important}
-#toast{
- position:absolute;top:43%;left:0;right:0;
- text-align:center;font-size:25px;font-weight:bold;
- color:#ffca75;pointer-events:none;
- opacity:0;transition:opacity .2s;
-}
 </style>
 </head>
 <body>
@@ -104,63 +91,61 @@ body{
  <div class="box"><small>LEVEL</small><b id="level">1</b></div>
  <div class="box"><small>SCORE</small><b id="score">0</b></div>
  <div class="box"><small>BEST</small><b id="best">0</b></div>
- <div class="box"><small>KNIVES</small><b id="remaining">6</b></div>
+ <div class="box"><small>KNIVES</small><b id="remaining">4</b></div>
 </div>
 
 <div id="progress"><div id="bar"></div></div>
 
-<div id="topButtons">
- <button class="smallbtn" id="pause">Ⅱ</button>
- <button class="smallbtn" id="sound">♫</button>
+<div id="buttons">
+ <button class="small" id="pause">Ⅱ</button>
+ <button class="small" id="sound">♫</button>
 </div>
 
-<div id="message"></div>
 <div id="toast"></div>
-
-<button id="throw" class="hidden">THROW KNIFE ⚔</button>
+<div id="hint">برای پرتاب، صفحه را لمس کن</div>
+<button id="throw" class="hidden">⚔ پرتاب چاقو</button>
 
 <div id="overlay">
  <div class="panel" id="menu">
   <div class="logo">WOODEN RUSH</div>
-  <div class="subtitle">THE KNIFE CHALLENGE</div>
-  <div style="font-size:65px;margin:15px">🪵</div>
+  <div class="sub">THE KNIFE CHALLENGE</div>
+  <div style="font-size:65px">🪵</div>
   <div class="desc">
-   چاقوها را به هدف چوبی پرتاب کن.<br>
-   مراقب چاقوهای قبلی باش!<br>
-   هر مرحله سخت‌تر از مرحله قبل است.
+   چاقوها را به هدف چوبی بزن.<br>
+   به چاقوهای قبلی برخورد نکن.<br>
+   هر مرحله سخت‌تر از قبل!
   </div>
-  <button class="mainbtn" id="start">شروع بازی</button>
-  <button class="altbtn" id="how">آموزش بازی</button>
+  <button class="main" id="start">شروع بازی</button>
+  <button class="alt" id="how">آموزش</button>
  </div>
 
  <div class="panel hidden" id="pausePanel">
   <div class="logo">PAUSED</div>
   <div class="desc">بازی متوقف شده است.</div>
-  <button class="mainbtn" id="resume">ادامه بازی</button>
-  <button class="altbtn" id="restart">شروع مجدد</button>
+  <button class="main" id="resume">ادامه بازی</button>
+  <button class="alt" id="restart">شروع مجدد</button>
  </div>
 
  <div class="panel hidden" id="overPanel">
-  <div class="logo">GAME OVER</div>
+  <div class="logo" style="color:#ff6374">GAME OVER</div>
   <div class="desc">
-   امتیاز نهایی: <b id="finalScore">0</b><br>
-   مرحله نهایی: <b id="finalLevel">1</b><br>
-   بهترین رکورد: <b id="finalBest">0</b>
+   امتیاز: <b id="finalScore">0</b><br>
+   مرحله: <b id="finalLevel">1</b><br>
+   رکورد: <b id="finalBest">0</b>
   </div>
-  <button class="mainbtn" id="again">تلاش دوباره</button>
-  <button class="altbtn" id="home">منوی اصلی</button>
+  <button class="main" id="again">دوباره بازی کن</button>
+  <button class="alt" id="home">منوی اصلی</button>
  </div>
 
  <div class="panel hidden" id="helpPanel">
   <div class="logo">HOW TO PLAY</div>
   <div class="desc">
-   ۱. دکمه پرتاب را لمس کن.<br>
-   ۲. چاقو به سمت مرکز پرتاب می‌شود.<br>
-   ۳. به چاقوهای قبلی برخورد نکن.<br>
-   ۴. همه چاقوها را وارد هدف کن.<br>
-   ۵. مراحل سخت‌تر می‌شوند!
+   صفحه را لمس کن تا چاقو پرتاب شود.<br>
+   چاقوها نباید به هم برخورد کنند.<br>
+   با تمام کردن چاقوها مرحله را رد کن.<br>
+   مراقب تغییر ناگهانی جهت باش!
   </div>
-  <button class="mainbtn" id="back">متوجه شدم</button>
+  <button class="main" id="back">فهمیدم</button>
  </div>
 </div>
 
@@ -169,38 +154,42 @@ const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 
-let W=0,H=0,D=1,cx=0,cy=0;
-let state="menu";
-let level=1,score=0,best=Number(localStorage.getItem("woodBest")||0);
-let remaining=6,rotation=0,rotationSpeed=1.1;
-let reverseTimer=0,reverseMode=false;
-let knives=[],particles=[],flying=[];
-let playerKnife=null;
-let lastTime=0,elapsed=0;
-let soundOn=true,audio=null;
-let messageTimer=0,toastTimer=0;
-let shake=0;
-let lastThrow=0;
-
-$("best").textContent=best;
-
+let W,H,D,cx,cy;
 function resize(){
- D=Math.min(window.devicePixelRatio||1,2);
- W=window.innerWidth;
- H=window.innerHeight;
- canvas.width=W*D;
- canvas.height=H*D;
- canvas.style.width=W+"px";
- canvas.style.height=H+"px";
+ D=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*D;canvas.height=H*D;
+ canvas.style.width=W+"px";canvas.style.height=H+"px";
  ctx.setTransform(D,0,0,D,0,0);
- cx=W/2;
- cy=H*.43;
+ cx=W/2;cy=H*.39;
 }
 addEventListener("resize",resize);
 resize();
 
-function targetRadius(){
- return Math.min(W*.21,86);
+let state="menu";
+let level=1,score=0;
+let best=Number(localStorage.getItem("woodBest2")||0);
+let remaining=4;
+let rotation=0,rotationSpeed=1;
+let reverseTimer=0,reverseCount=0;
+let speedBurst=0;
+let knives=[],particles=[];
+let flying=null;
+let shake=0,lastTime=0;
+let toastTimer=0;
+let soundOn=true,audio=null;
+let lastThrow=0;
+let flash=0;
+
+$("best").textContent=best;
+
+function radius(){
+ return Math.min(W*.16,66);
+}
+
+// تعداد چاقوها: هر مرحله ۲ عدد بیشتر
+function knifeCount(){
+ return Math.min(4+(level-1)*2,30);
 }
 
 function showPanel(id){
@@ -208,21 +197,17 @@ function showPanel(id){
  $(id).classList.remove("hidden");
  $("overlay").classList.remove("hidden");
 }
+function hidePanel(){$("overlay").classList.add("hidden")}
 
-function hidePanel(){
- $("overlay").classList.add("hidden");
-}
-
-function playSound(freq=300,duration=.08,type="sine"){
+function sound(freq=400,duration=.08,type="sine"){
  if(!soundOn)return;
  try{
-  audio ||= new (window.AudioContext||window.webkitAudioContext)();
+  audio ||= new(window.AudioContext||window.webkitAudioContext)();
   if(audio.state==="suspended")audio.resume();
-  let o=audio.createOscillator();
-  let g=audio.createGain();
+  let o=audio.createOscillator(),g=audio.createGain();
   o.type=type;
   o.frequency.setValueAtTime(freq,audio.currentTime);
-  g.gain.setValueAtTime(.12,audio.currentTime);
+  g.gain.setValueAtTime(.11,audio.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
   o.connect(g);g.connect(audio.destination);
   o.start();o.stop(audio.currentTime+duration);
@@ -234,153 +219,175 @@ function updateHUD(){
  $("score").textContent=score;
  $("best").textContent=best;
  $("remaining").textContent=remaining;
- $("bar").style.width=((6-remaining)/6*100)+"%";
+ $("bar").style.width=((knifeCount()-remaining)/knifeCount()*100)+"%";
 }
 
-function settings(){
- let base=1.05+Math.min(level*.065,2.4);
- rotationSpeed=base;
- reverseTimer=0;
- reverseMode=false;
+function showToast(t){
+ $("toast").textContent=t;
+ $("toast").style.opacity=1;
+ toastTimer=1.25;
+}
 
- if(level>=4 && level%3===1){
-  reverseTimer=2.2+Math.random()*1.8;
- }
+function setupLevel(){
+ remaining=knifeCount();
+ knives=[];
+ flying=null;
+ reverseTimer=level>=3?2.8+Math.random()*1.5:0;
+ reverseCount=0;
+ speedBurst=0;
+
+ // سرعت پایه با هر مرحله افزایش پیدا می‌کند
+ let direction=Math.random()<.5?1:-1;
+ rotationSpeed=direction*(.9+level*.13);
+
+ updateHUD();
 }
 
 function startGame(){
- level=1;score=0;knives=[];particles=[];flying=[];
- remaining=6;rotation=0;
- playerKnife=null;
- settings();
+ level=1;score=0;rotation=0;
+ particles=[];shake=0;
+ setupLevel();
  state="playing";
  hidePanel();
  $("throw").classList.remove("hidden");
  $("pause").textContent="Ⅱ";
- updateHUD();
  showToast("LEVEL 1");
+ sound(550,.12);
 }
 
 function nextLevel(){
  level++;
  score+=100;
- remaining=Math.min(6+Math.floor((level-1)/5),10);
- knives=[];
- flying=[];
- playerKnife=null;
- settings();
- updateHUD();
+ setupLevel();
  showToast("LEVEL "+level);
- playSound(650,.2,"triangle");
+ sound(700,.18,"triangle");
+ if(navigator.vibrate)navigator.vibrate([25,30,25]);
 }
 
 function gameOver(){
  state="over";
  $("throw").classList.add("hidden");
  best=Math.max(best,score);
- localStorage.setItem("woodBest",best);
+ localStorage.setItem("woodBest2",best);
  updateHUD();
  $("finalScore").textContent=score;
  $("finalLevel").textContent=level;
  $("finalBest").textContent=best;
- playSound(100,.5,"sawtooth");
+ sound(100,.5,"sawtooth");
  if(navigator.vibrate)navigator.vibrate([100,50,180]);
  showPanel("overPanel");
 }
 
-function showToast(txt){
- $("toast").textContent=txt;
- $("toast").style.opacity=1;
- toastTimer=1.3;
+function spawnParticles(x,y,color,n=12){
+ for(let i=0;i<n;i++){
+  let a=Math.random()*Math.PI*2;
+  let v=50+Math.random()*190;
+  particles.push({
+   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+   life:.4+Math.random()*.5,
+   size:2+Math.random()*3,color
+  });
+ }
 }
 
 function launch(){
- if(state!=="playing"||playerKnife||remaining<=0)return;
- let now=performance.now();
- if(now-lastThrow<170)return;
- lastThrow=now;
+ if(state!=="playing"||flying||remaining<=0)return;
+ if(performance.now()-lastThrow<190)return;
+ lastThrow=performance.now();
 
- playerKnife={
+ flying={
   x:cx,
-  y:H-115,
-  targetY:cy+targetRadius()+13,
+  y:H-125,
+  startY:H-125,
+  targetY:cy+radius()+27,
   progress:0
  };
- playSound(450,.07,"triangle");
+ sound(450,.06,"triangle");
 }
 
-function knifeAngle(k){
- return rotation+k.angle;
+function angleDistance(a,b){
+ return Math.atan2(Math.sin(a-b),Math.cos(a-b));
 }
 
-function checkCollision(angle){
- const r=targetRadius()+13;
+// بررسی برخورد واقعی در نقطه ورود چاقو
+function collides(angle){
  for(let k of knives){
-  let diff=Math.atan2(Math.sin(angle-k.angle),Math.cos(angle-k.angle));
-  if(Math.abs(diff)<.24)return true;
+  if(Math.abs(angleDistance(angle,k.angle))<.205)return true;
  }
  return false;
-}
-
-function addParticles(x,y,color,n=12){
- for(let i=0;i<n;i++){
-  let a=Math.random()*Math.PI*2;
-  let v=40+Math.random()*190;
-  particles.push({
-   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
-   life:.35+Math.random()*.5,
-   max:.85,size:2+Math.random()*4,color
-  });
- }
 }
 
 function update(dt){
  if(state!=="playing")return;
 
- elapsed+=dt;
+ // چرخش هدف
  rotation+=rotationSpeed*dt;
 
- if(reverseTimer>0){
+ // تغییر جهت از مرحله سوم
+ if(level>=3){
   reverseTimer-=dt;
   if(reverseTimer<=0){
-   reverseMode=!reverseMode;
-   rotationSpeed=-rotationSpeed;
-   reverseTimer=2.5+Math.random()*2;
-   showToast(reverseMode?"REVERSE!":"NORMAL!");
-   playSound(220,.15);
+   reverseCount++;
+   rotationSpeed*=-1;
+   reverseTimer=2.2+Math.random()*2.2;
+   showToast(reverseCount%2?"REVERSE!":"CHANGE!");
+   sound(240,.15);
   }
  }
 
- // Flying knife
- if(playerKnife){
-  playerKnife.progress+=dt*4.7;
-  let p=Math.min(1,playerKnife.progress);
-  playerKnife.y=(H-115)+(playerKnife.targetY-(H-115))*p;
+ // تغییر ناگهانی سرعت از مرحله پنجم
+ if(level>=5){
+  speedBurst-=dt;
+  if(speedBurst<=0){
+   speedBurst=3+Math.random()*4;
+   if(Math.random()<.65){
+    rotationSpeed*=1.65;
+    showToast("SPEED UP!");
+   }else{
+    rotationSpeed*=.65;
+    showToast("SLOW DOWN!");
+   }
+  }
+ }
+
+ // محدود کردن سرعت به مقدار قابل بازی
+ let maxSpeed=1.3+level*.22;
+ rotationSpeed=Math.sign(rotationSpeed)*
+  Math.min(Math.abs(rotationSpeed),maxSpeed*2.2);
+
+ // حرکت چاقوی پرتاب شده
+ if(flying){
+  flying.progress+=dt*5.2;
+  let p=Math.min(1,flying.progress);
+  flying.y=flying.startY+
+   (flying.targetY-flying.startY)*p;
 
   if(p>=1){
-   let angle=Math.atan2(0,0)-rotation;
-   if(checkCollision(angle)){
-    addParticles(cx,cy+targetRadius(),"#ff654d",20);
-    shake=12;
-    playerKnife=null;
+   // چاقو از پایین به هدف می‌رسد
+   let angle=Math.PI/2-rotation;
+
+   if(collides(angle)){
+    spawnParticles(cx,cy+radius(),"#ff554c",24);
+    shake=13;
+    flash=.2;
+    flying=null;
     gameOver();
    }else{
     knives.push({angle});
     remaining--;
     score+=10;
-    addParticles(cx,cy+targetRadius(),"#e9b879",8);
-    playerKnife=null;
-    playSound(650,.06,"triangle");
-    if(navigator.vibrate)navigator.vibrate(15);
+    spawnParticles(cx,cy+radius(),"#e5ad68",9);
+    flying=null;
+    sound(700,.06,"triangle");
+    if(navigator.vibrate)navigator.vibrate(12);
 
-    if(remaining<=0){
-     nextLevel();
-    }
+    if(remaining<=0)nextLevel();
     updateHUD();
    }
   }
  }
 
+ // ذرات
  for(let p of particles){
   p.x+=p.vx*dt;
   p.y+=p.vy*dt;
@@ -389,157 +396,157 @@ function update(dt){
  }
  particles=particles.filter(p=>p.life>0);
 
- if(shake>0)shake=Math.max(0,shake-35*dt);
-
- messageTimer=Math.max(0,messageTimer-dt);
+ shake=Math.max(0,shake-40*dt);
+ flash=Math.max(0,flash-dt);
  toastTimer=Math.max(0,toastTimer-dt);
  if(toastTimer<=0)$("toast").style.opacity=0;
 }
 
-// Drawing
 function drawBackground(){
  ctx.fillStyle="#090a11";
  ctx.fillRect(0,0,W,H);
 
- let g=ctx.createRadialGradient(cx,cy,20,cx,cy,Math.max(W,H)*.8);
- g.addColorStop(0,"#26201a");
- g.addColorStop(.55,"#111119");
+ let g=ctx.createRadialGradient(cx,cy,10,cx,cy,H*.8);
+ g.addColorStop(0,"#292017");
+ g.addColorStop(.55,"#15131a");
  g.addColorStop(1,"#080910");
  ctx.fillStyle=g;
  ctx.fillRect(0,0,W,H);
 
- for(let i=0;i<55;i++){
+ // نورهای محیط
+ for(let i=0;i<50;i++){
   let x=(i*127.3)%W;
   let y=(i*93.7)%H;
   ctx.fillStyle="#ffffff";
-  ctx.globalAlpha=.12+((i%3)*.06);
+  ctx.globalAlpha=.12;
   ctx.fillRect(x,y,1.5,1.5);
  }
  ctx.globalAlpha=1;
 }
 
 function drawWood(){
- const r=targetRadius();
+ let r=radius();
  ctx.save();
  ctx.translate(cx,cy);
  ctx.rotate(rotation);
 
- // Outer shadow
+ // سایه
  ctx.shadowColor="#000";
  ctx.shadowBlur=25;
  ctx.shadowOffsetY=12;
  ctx.beginPath();
- ctx.arc(0,0,r+5,0,Math.PI*2);
- ctx.fillStyle="#38200f";
+ ctx.arc(0,0,r+3,0,Math.PI*2);
+ ctx.fillStyle="#3b2415";
  ctx.fill();
  ctx.shadowBlur=0;
  ctx.shadowOffsetY=0;
 
- // Wood body
- let wood=ctx.createRadialGradient(-r*.3,-r*.35,5,0,0,r);
- wood.addColorStop(0,"#d69a58");
- wood.addColorStop(.55,"#a96632");
- wood.addColorStop(1,"#67391f");
+ // بافت چوب
+ let wood=ctx.createRadialGradient(-r*.3,-r*.35,3,0,0,r);
+ wood.addColorStop(0,"#e3b478");
+ wood.addColorStop(.5,"#b77a43");
+ wood.addColorStop(1,"#704022");
+
  ctx.beginPath();
  ctx.arc(0,0,r,0,Math.PI*2);
  ctx.fillStyle=wood;
  ctx.fill();
- ctx.lineWidth=5;
+
+ ctx.lineWidth=4;
  ctx.strokeStyle="#4a2818";
  ctx.stroke();
 
- // Wood rings
+ // حلقه های درخت
  for(let i=1;i<=5;i++){
   ctx.beginPath();
   ctx.ellipse(0,0,r*i/6,r*i/5.5,.1,0,Math.PI*2);
-  ctx.strokeStyle="#63371955";
-  ctx.lineWidth=1.7;
+  ctx.strokeStyle="#673c2455";
+  ctx.lineWidth=1.5;
   ctx.stroke();
  }
 
- // Grain lines
- for(let i=0;i<15;i++){
+ // خطوط طبیعی چوب
+ for(let i=0;i<12;i++){
   let a=i*2.4;
-  let rr=r*.6;
   ctx.beginPath();
-  ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);
+  ctx.moveTo(Math.cos(a)*r*.3,Math.sin(a)*r*.3);
   ctx.quadraticCurveTo(
-   Math.cos(a+.3)*r*.9,
-   Math.sin(a+.3)*r*.9,
-   Math.cos(a+.5)*r*.75,
-   Math.sin(a+.5)*r*.75
+   Math.cos(a+.3)*r*.85,
+   Math.sin(a+.3)*r*.85,
+   Math.cos(a+.5)*r*.7,
+   Math.sin(a+.5)*r*.7
   );
-  ctx.strokeStyle="#5c2e1744";
+  ctx.strokeStyle="#552c1844";
   ctx.lineWidth=1;
   ctx.stroke();
  }
 
- // Center core
+ // مرکز
  ctx.beginPath();
- ctx.arc(0,0,r*.18,0,Math.PI*2);
- ctx.fillStyle="#6d3e23";
+ ctx.arc(0,0,r*.17,0,Math.PI*2);
+ ctx.fillStyle="#704329";
  ctx.fill();
- ctx.strokeStyle="#e1ae6b88";
+ ctx.strokeStyle="#e3b67c88";
  ctx.lineWidth=2;
  ctx.stroke();
 
- // Embedded knives
- knives.forEach(k=>drawKnifeAt(k.angle,r));
+ // چاقوهای قبلی
+ knives.forEach(k=>drawEmbeddedKnife(k.angle,r));
 
  ctx.restore();
 }
 
-function drawKnifeAt(a,r){
- ctx.save();
- ctx.rotate(a);
- let y=r+7;
- drawKnife(0,y,1);
- ctx.restore();
-}
-
-function drawKnife(x,y,scale=1){
+function drawBlade(x,y,scale=1){
  ctx.save();
  ctx.translate(x,y);
  ctx.scale(scale,scale);
 
- // Handle
- ctx.fillStyle="#24242c";
+ // دسته کوچک
+ ctx.fillStyle="#29252a";
  ctx.beginPath();
- ctx.roundRect(-5,5,10,26,3);
+ ctx.roundRect(-3.2,3,6.4,19,2);
  ctx.fill();
- ctx.fillStyle="#d6a56b";
- ctx.fillRect(-6,8,12,3);
- ctx.fillRect(-6,17,12,3);
 
- // Blade
+ ctx.fillStyle="#d8ae7a";
+ ctx.fillRect(-4,7,8,2);
+ ctx.fillRect(-4,14,8,2);
+
+ // تیغه
  ctx.beginPath();
- ctx.moveTo(-5,6);
- ctx.lineTo(-5,-28);
- ctx.quadraticCurveTo(0,-38,5,-28);
- ctx.lineTo(5,6);
+ ctx.moveTo(-3.2,4);
+ ctx.lineTo(-3.2,-19);
+ ctx.lineTo(0,-29);
+ ctx.lineTo(3.2,-19);
+ ctx.lineTo(3.2,4);
  ctx.closePath();
- let grad=ctx.createLinearGradient(-5,0,5,0);
- grad.addColorStop(0,"#777e8a");
- grad.addColorStop(.5,"#f1f3f5");
- grad.addColorStop(1,"#727b89");
- ctx.fillStyle=grad;
+
+ let g=ctx.createLinearGradient(-3,0,3,0);
+ g.addColorStop(0,"#707986");
+ g.addColorStop(.5,"#f5f6f7");
+ g.addColorStop(1,"#8d99a7");
+ ctx.fillStyle=g;
  ctx.fill();
  ctx.strokeStyle="#ffffff88";
- ctx.lineWidth=.8;
+ ctx.lineWidth=.6;
  ctx.stroke();
 
  ctx.restore();
 }
 
+function drawEmbeddedKnife(a,r){
+ ctx.save();
+ ctx.rotate(a);
+ drawBlade(0,r+4,.85);
+ ctx.restore();
+}
+
 function drawFlying(){
- if(playerKnife){
-  drawKnife(playerKnife.x,playerKnife.y,1);
- }
+ if(flying)drawBlade(flying.x,flying.y,1);
 }
 
 function drawParticles(){
  for(let p of particles){
-  ctx.globalAlpha=Math.max(0,p.life/p.max);
+  ctx.globalAlpha=Math.max(0,p.life);
   ctx.fillStyle=p.color;
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
@@ -550,8 +557,12 @@ function drawParticles(){
 
 function draw(){
  ctx.save();
+
  if(shake>0){
-  ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  ctx.translate(
+   (Math.random()-.5)*shake,
+   (Math.random()-.5)*shake
+  );
  }
 
  drawBackground();
@@ -559,34 +570,38 @@ function draw(){
  drawFlying();
  drawParticles();
 
- // Bottom throwing guide
- if(state==="playing"&&!playerKnife){
-  ctx.strokeStyle="#ffffff20";
-  ctx.setLineDash([5,9]);
+ // خط راهنما
+ if(state==="playing"&&!flying){
+  ctx.strokeStyle="#ffffff18";
+  ctx.setLineDash([4,9]);
   ctx.beginPath();
-  ctx.moveTo(cx,cy+targetRadius()+50);
-  ctx.lineTo(cx,H-145);
+  ctx.moveTo(cx,cy+radius()+35);
+  ctx.lineTo(cx,H-160);
   ctx.stroke();
   ctx.setLineDash([]);
  }
-
  ctx.restore();
+
+ if(flash>0){
+  ctx.fillStyle=`rgba(255,60,60,${flash*1.4})`;
+  ctx.fillRect(0,0,W,H);
+ }
 }
 
 function loop(t){
- let dt=Math.min((t-lastTime)/1000,.04);
+ let dt=Math.min((t-lastTime)/1000,.035);
  lastTime=t;
- if(state==="playing")update(dt);
+ update(dt);
  draw();
  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
-// Controls
+// کنترل ها
 $("throw").addEventListener("pointerdown",e=>{
  e.preventDefault();launch();
 });
-canvas.addEventListener("pointerdown",e=>{
+canvas.addEventListener("pointerdown",()=>{
  if(state==="playing")launch();
 });
 
@@ -598,8 +613,8 @@ $("pause").onclick=()=>{
  if(state==="playing"){
   state="paused";
   $("throw").classList.add("hidden");
-  showPanel("pausePanel");
   $("pause").textContent="▶";
+  showPanel("pausePanel");
  }else if(state==="paused"){
   state="playing";
   hidePanel();
@@ -627,7 +642,7 @@ $("back").onclick=()=>showPanel("menu");
 $("sound").onclick=()=>{
  soundOn=!soundOn;
  $("sound").textContent=soundOn?"♫":"🔇";
- if(soundOn)playSound(500,.1);
+ if(soundOn)sound(500,.1);
 };
 
 addEventListener("keydown",e=>{
@@ -635,11 +650,7 @@ addEventListener("keydown",e=>{
   e.preventDefault();
   if(state==="playing")launch();
   else if(state==="menu")startGame();
-  else if(state==="paused"){
-   state="playing";hidePanel();
-   $("throw").classList.remove("hidden");
-   $("pause").textContent="Ⅱ";
-  }
+  else if(state==="paused")$("resume").click();
  }
  if(e.code==="Escape"&&state==="playing")$("pause").click();
 });
